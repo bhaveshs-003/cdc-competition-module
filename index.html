@@ -145,11 +145,6 @@
             color: var(--primary-blue);
         }
 
-        .btn-compact {
-            height: 44px;
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
 
         .btn:disabled {
             background: #D5D8DC;
@@ -819,7 +814,7 @@
             state.currentQuestion = 0;
             renderQuestion();
             showScreen('game');
-            if (!state.tutorialDone) setTimeout(showGuidedTutorial, 800);
+            if (!state.tutorialDone && state.currentQuestion === 0) setTimeout(showGuidedTutorial, 800);
         }
 
         function showGuidedTutorial() {
@@ -860,11 +855,6 @@
                 document.getElementById('team-b-icon').innerText = q.teamB;
                 document.getElementById('team-a-name').innerText = q.teamAName;
                 document.getElementById('team-b-name').innerText = q.teamBName;
-
-                // Resize next button for specific questions (5, 7, 8, 9 -> indices 4, 6, 7, 8)
-                const nextBtn = document.getElementById('btn-next');
-                if ([4, 6, 7, 8].includes(state.currentQuestion)) nextBtn.classList.add('btn-compact');
-                else nextBtn.classList.remove('btn-compact');
 
                 let html = '';
                 if (q.type === 'option') {
